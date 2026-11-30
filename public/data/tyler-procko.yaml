@@ -4219,6 +4219,15 @@ extracurriculars:
   - Stakeholder Presentation
   - Public Speaking
   - Client Communication
+- id: extra/review-nov-2026
+  title: Manuscript reviews
+  date: 2026-11
+  type: scholarly
+  bullets:
+  - Reviewer (1 manuscript) - BioData Mining, BMC (Springer Nature)
+  domains:
+  - Scientific Writing
+  - LLMs
 - id: extra/review-jun-2026
   title: Manuscript reviews
   date: 2026-06
