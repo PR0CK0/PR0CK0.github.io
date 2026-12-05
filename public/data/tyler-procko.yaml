@@ -3907,8 +3907,9 @@ certificates:
 - id: cert/wikidata-ontology-course
   title: Wikidata Ontology Course Completion (Third Offering)
   issuer: Wikidata WikiProject Ontology
-  date: 2026-11
+  date: 2026-12
   status: completed
+  url: https://www.wikidata.org/wiki/User_talk:TPROCKOPHD#c-Egezort-20261205011600-Certificate_for_the_Wikidata_Ontology_Course
 - id: cert/security-plus
   title: Security+
   issuer: CompTIA
