@@ -78,8 +78,8 @@ const S = StyleSheet.create({
   lastUpdated: { fontSize: FS.tiny, color: COLOR.sep, marginTop: 2 },
   titleLink: { fontSize: FS.small, color: COLOR.link, textDecoration: 'none' },
   titleLinkSep: { fontSize: FS.small, color: COLOR.sep },
-  refGrid: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: 6 },
-  refCard: { flex: 1, minWidth: 160 },
+  refGrid: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, justifyContent: 'center', gap: 16, marginTop: 4 },
+  refCard: { width: '47%', textAlign: 'left' },
   refName: { fontWeight: 'bold', fontSize: FS.entryTitle, color: COLOR.body, textDecoration: 'underline' },
   refDetail: { fontSize: FS.subtitle, color: COLOR.text },
   refEmail: { fontSize: FS.small, color: COLOR.link },
@@ -149,7 +149,7 @@ function CVPdfDocument({ data }: { data: CVData }) {
 
         {/* Sections */}
         {data.sections.map((sec, si) => (
-          <View key={si}>
+          <View key={si} wrap={!sec.references}>
             <View style={{ flexDirection: 'row', alignItems: 'center', borderBottomWidth: 0.75, borderBottomColor: COLOR.navy, borderBottomStyle: 'solid' as const, marginTop: 8, marginBottom: 3, paddingBottom: 1 }}>
               <Text style={{ fontSize: FS.sectionHeader, fontWeight: 'bold', color: COLOR.navy, textTransform: 'uppercase' as const, letterSpacing: 0.5 }}>{sec.header}</Text>
               {sec.headerLinks?.map((hl, hli) => (
@@ -354,8 +354,8 @@ const HS = {
   bullet: { display: 'flex', gap: '4px', marginBottom: '1.5px', marginLeft: '4px', fontSize: px(FS.subtitle), color: COLOR.text, lineHeight: '1.4' } as React.CSSProperties,
   summaryText: { fontSize: px(FS.subtitle), color: '#222', lineHeight: '1.5' } as React.CSSProperties,
   lastUpdated: { fontSize: px(FS.tiny), color: COLOR.sep, marginTop: '2px' } as React.CSSProperties,
-  refGrid: { display: 'flex', flexWrap: 'wrap' as const, gap: '12px' } as React.CSSProperties,
-  refCard: { flex: '1 1 180px', minWidth: '160px' } as React.CSSProperties,
+  refGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', columnGap: '32px', rowGap: '16px', maxWidth: '720px', margin: '8px auto 0' } as React.CSSProperties,
+  refCard: { minWidth: 0, textAlign: 'left', overflowWrap: 'anywhere' } as React.CSSProperties,
   refName: { fontWeight: 700, fontSize: px(FS.entryTitle), color: COLOR.body, textDecoration: 'underline' } as React.CSSProperties,
   refDetail: { fontSize: px(FS.subtitle), color: COLOR.text } as React.CSSProperties,
   refEmail: { fontSize: px(FS.small), color: COLOR.link, textDecoration: 'none' } as React.CSSProperties,
