@@ -2,25 +2,23 @@
         <h2 class='section-title'>References</h2>
         <hr>
         <div class='double-column'>
+          {% for column in references|batch(2) %}
           <div class='column'>
-            <h3 class='section-subtitle'>{{ references[0].name }}</h3>
+            {% for reference in column %}
+            <h3 class='section-subtitle'>{% if reference.url %}<a href='{{ reference.url|e }}'>{{ reference.name|e }}</a>{% else %}{{ reference.name|e }}{% endif %}</h3>
             <ul>
-              <li>{{ references[0].title }}, {{ references[0].organization }}</li>
-              <li><a href='mailto:{{ references[0].email }}'><i>{{ references[0].email }}</i></a></li>
+              {% if reference.title or reference.organization %}
+              <li>{{ [reference.title, reference.organization]|select|join(', ') }}</li>
+              {% endif %}
+              {% if reference.email %}
+              <li><a href='mailto:{{ reference.email }}'><i>{{ reference.email }}</i></a></li>
+              {% endif %}
+              {% if reference.email_secondary %}
+              <li><a href='mailto:{{ reference.email_secondary }}'><i>{{ reference.email_secondary }}</i></a></li>
+              {% endif %}
             </ul>
-            <h3 class='section-subtitle'>{{ references[1].name }}</h3>
-              <ul>
-                <li>{{ references[1].title }}, {{ references[1].organization }}</li>
-                <li><a href='mailto:{{ references[1].email }}'><i>{{ references[1].email }}</i></a></li>
-                <li><a href='mailto:{{ references[1].email_secondary }}'><i>{{ references[1].email_secondary }}</i></a></li>
-              </ul>
+            {% endfor %}
           </div>
-          <div class='column'>
-            <h3 class='section-subtitle'>{{ references[2].name }}</h3>
-            <ul>
-              <li>{{ references[2].title }}, {{ references[2].organization }}</li>
-              <li><a href='mailto:{{ references[2].email }}'><i>{{ references[2].email }}</i></a></li>
-            </ul>
-          </div>
+          {% endfor %}
         </div>
       </section>

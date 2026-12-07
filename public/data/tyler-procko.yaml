@@ -4175,12 +4175,14 @@ associates:
 references:
 - id: ref/omar-ochoa
   name: Dr. Omar Ochoa
+  url: https://www.linkedin.com/in/omar-ochoa-30a2a61b/
   title: Associate Professor and Program Coordinator for M.S. in Computer Science and M.S. in Software Engineering
   organization: Embry-Riddle Aeronautical University
   email: ochoao@erau.edu
   relationship: Doctoral advisor and research team lead
 - id: ref/nicholas-del-rio
   name: Dr. Nicholas Del Rio
+  url: https://www.linkedin.com/in/nicholasdelrio/
   title: Computer Scientist
   organization: Air Force Research Laboratory - Information Directorate
   email: nicholas.del_rio@us.af.mil
@@ -4188,10 +4190,17 @@ references:
   relationship: SMART Scholarship mentor and AFRL supervisor
 - id: ref/massood-towhidnejad
   name: Dr. Massood Towhidnejad
+  url: https://www.linkedin.com/in/towhidnejad
   title: Chair and Professor of the Electrical Engineering and Computer Science Department
   organization: Embry-Riddle Aeronautical University
   email: towhid@erau.edu
   relationship: Department Chair
+- id: ref/constantine-nicolaidis
+  name: Constantine Nicolaidis
+  url: https://www.linkedin.com/in/constantine-nicolaidis-9443245/
+  title: CEO
+  organization: Apacen
+  relationship: Apacen colleague
 extracurriculars:
 - id: extra/blackhat-2026
   title: Black Hat USA 2026

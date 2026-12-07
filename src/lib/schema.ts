@@ -167,6 +167,7 @@ export const AssociateSchema = z.object({
 export const ReferenceSchema = z.object({
   id: z.string(),
   name: z.string(),
+  url: z.string().url().optional(),
   title: z.string().optional(),
   organization: z.string().optional(),
   email: z.string().optional(),

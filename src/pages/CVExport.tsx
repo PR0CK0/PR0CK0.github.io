@@ -278,7 +278,9 @@ function CVPdfDocument({ data }: { data: CVData }) {
               <View style={S.refGrid}>
                 {sec.references.map((ref, ri) => (
                   <View key={ri} style={S.refCard}>
-                    <Text style={S.refName}>{ref.name}</Text>
+                    {ref.url
+                      ? <Link src={ref.url} style={[S.refName, { color: COLOR.link }]}>{ref.name}</Link>
+                      : <Text style={S.refName}>{ref.name}</Text>}
                     {(ref.title || ref.organization) && (
                       <Text style={S.refDetail}>
                         {'• '}{[ref.title, ref.organization].filter(Boolean).join(', ')}
@@ -526,7 +528,11 @@ function CVHtmlPreview({ data }: { data: CVData }) {
             <div style={HS.refGrid}>
               {sec.references.map((ref, ri) => (
                 <div key={ri} style={HS.refCard}>
-                  <div style={HS.refName}>{ref.name}</div>
+                  <div style={HS.refName}>
+                    {ref.url
+                      ? <a href={ref.url} target="_blank" rel="noopener noreferrer" style={{ color: COLOR.link }}>{ref.name}</a>
+                      : ref.name}
+                  </div>
                   {(ref.title || ref.organization) && (
                     <div style={HS.refDetail}>
                       {'• '}{[ref.title, ref.organization].filter(Boolean).join(', ')}

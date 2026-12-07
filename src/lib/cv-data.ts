@@ -52,6 +52,7 @@ export interface CVSection {
   // For references (2-column layout)
   references?: Array<{
     name: string
+    url?: string
     title?: string
     organization?: string
     email?: string
@@ -453,6 +454,7 @@ export function buildCVData(person: Person, buildDate: string): CVData {
       header: 'References',
       references: person.references!.map(ref => ({
         name: ref.name,
+        url: ref.url,
         title: ref.title,
         organization: ref.organization,
         email: ref.email,

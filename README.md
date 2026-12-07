@@ -116,6 +116,8 @@ Omit a certificate's `url` until its credential is available; it appears as plai
 
 The Wikidata Ontology Course certificate links to the issuer's published certificate on the participant's Wikidata talk page; its December 2026 date matches the credential.
 
+Reference `url` fields make names blue LinkedIn links in the CV preview, downloadable PDF, and legacy CV. References can omit email or profile URL; the résumé has no reference list. With the dev server running, `node scripts/test-reference-links.mjs` checks blue names, PDF link annotations, and references without email.
+
 Every social link requires a stable, unique `id`. Personal links use `social/<platform>`; associate links use `social/<associate-slug>/<platform>`. IDs are internal identifiers, separate from display labels and URLs. The portfolio schema test validates the complete YAML and checks social-link IDs for missing, empty, or duplicate values during `npm test`, including deployment builds.
 
 The browser loader rejects malformed YAML and data that fails `PersonSchema`, displays a readable error through each page's error state, and logs diagnostic details in the browser console. Only validated data is cached; failed loads can be retried. Loader tests cover rejection, recovery, and caching. With the dev server running, `node scripts/test-portfolio-errors.mjs` checks error screens on the homepage, About, graph, CV, and résumé, plus a valid homepage load. Set `SITE_URL` to check another server; invalid responses are simulated inside the test browser only.
