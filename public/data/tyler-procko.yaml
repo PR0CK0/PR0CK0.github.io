@@ -1478,7 +1478,7 @@ publications:
   author_role: Contributing Author
   source: openalex
   featured: false
-  cited_by_count: 0
+  cited_by_count: 1
 - id: pub/prompt-provenance
   title: 'Prompt Provenance: Toward Traceable LLM Interactions'
   authors:
@@ -1696,7 +1696,7 @@ publications:
   soft_skills:
   - Virtual Presentation
   - Stakeholder Presentation
-  cited_by_count: 202
+  cited_by_count: 208
   doi: https://doi.org/10.2139/ssrn.4895062
 - id: pub/cognitive-assistants-single-pilot
   title: The Role, Needs, and State of Cognitive Assistants in Single Pilot Operations
@@ -1715,7 +1715,7 @@ publications:
   domains:
   - Aerospace
   - Scientific Writing
-  cited_by_count: 5
+  cited_by_count: 6
   doi: https://doi.org/10.2514/1.I011432
 - id: pub/linked-data-aerospace
   title: 'Leveraging Linked Data for Knowledge Management: A Proposal for the Aerospace Industry'
@@ -2566,7 +2566,7 @@ publications:
   author_role: ''
   source: openalex
   featured: false
-  cited_by_count: 7
+  cited_by_count: 8
 - id: pub/a-survey-on-the-intersection-of-research-in-the-use-of-langu
   title: A Survey on the Intersection of Research in the Use of Language Models and Knowledge Graphs
   authors:
@@ -2627,7 +2627,7 @@ publications:
   author_role: ''
   source: openalex
   featured: false
-  cited_by_count: 0
+  cited_by_count: 1
 projects:
 - id: proj/provenance-rag-financial-graph
   page:
@@ -3909,7 +3909,8 @@ certificates:
   issuer: Wikidata WikiProject Ontology
   date: 2026-12
   status: completed
-  url: https://www.wikidata.org/wiki/User_talk:TPROCKOPHD#c-Egezort-20261205011600-Certificate_for_the_Wikidata_Ontology_Course
+  url: 
+    https://www.wikidata.org/wiki/User_talk:TPROCKOPHD#c-Egezort-20261205011600-Certificate_for_the_Wikidata_Ontology_Course
 - id: cert/security-plus
   title: Security+
   issuer: CompTIA
