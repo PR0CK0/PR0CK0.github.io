@@ -116,7 +116,7 @@ Omit a certificate's `url` until its credential is available; it appears as plai
 
 The Wikidata Ontology Course certificate links to the issuer's published certificate on the participant's Wikidata talk page; its December 2026 date matches the credential.
 
-CV references use a centered two-column layout with left-aligned text, stacking into one column on narrow screens. Reference `url` fields make names blue LinkedIn links in the CV preview, downloadable PDF, and legacy CV. References can omit email or profile URL; the résumé has no reference list. With the dev server running, `node scripts/test-reference-links.mjs` checks blue names, PDF link annotations, and references without email.
+CV references share one full-width row in the PDF and desktop preview, aligned with the section edges and using left-aligned text. The preview wraps references on narrow screens. Reference `url` fields make names blue LinkedIn links in the CV preview, downloadable PDF, and legacy CV. References can omit email or profile URL; the résumé has no reference list. With the dev server running, `node scripts/test-reference-links.mjs` checks blue names, PDF link annotations, and references without email.
 
 Every social link requires a stable, unique `id`. Personal links use `social/<platform>`; associate links use `social/<associate-slug>/<platform>`. IDs are internal identifiers, separate from display labels and URLs. The portfolio schema test validates the complete YAML and checks social-link IDs for missing, empty, or duplicate values during `npm test`, including deployment builds.
 

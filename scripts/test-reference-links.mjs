@@ -42,11 +42,14 @@ try {
       return { x: rect.x, y: rect.y, width: rect.width, align: getComputedStyle(card).textAlign }
     })
   })
-  assert.equal(layout[0].y, layout[1].y, 'Two references per row')
-  assert.ok(layout[2].y > layout[0].y, 'Third reference starts a second row')
-  assert.equal(layout[2].y, layout[3].y)
-  assert.ok(layout.every(card => card.width >= 280 && card.align === 'left'))
-  assert.ok(Math.abs(layout[0].x - (1440 - layout[1].x - layout[1].width)) < 2, 'Centered reference block')
+  assert.ok(layout.every(card => card.y === layout[0].y), 'All four references share one row')
+  assert.ok(layout.every(card => card.align === 'left'))
+  const heading = await page.$$eval('h2', headings => {
+    const rect = headings.find(h => h.textContent.trim() === 'References').getBoundingClientRect()
+    return { left: rect.left, right: rect.right }
+  })
+  assert.ok(Math.abs(layout[0].x - heading.left) < 1, 'No left inset')
+  assert.ok(Math.abs(layout.at(-1).x + layout.at(-1).width - heading.right) < 1, 'No right inset')
   const referenceSection = await page.evaluateHandle(() => [...document.querySelectorAll('h2')]
     .find(h => h.textContent.trim() === 'References').parentElement)
   await referenceSection.screenshot({ path: join(tmpdir(), 'procko-cv-references-desktop.png') })
