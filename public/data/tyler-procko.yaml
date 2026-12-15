@@ -1549,7 +1549,7 @@ publications:
   - MLOps
   - Scientific Writing
   - Taxonomy
-  cited_by_count: 1
+  cited_by_count: 3
   doi: https://doi.org/10.2139/ssrn.5682822
 - id: pub/verifying-ml-interpretability
   title: Verifying Machine Learning Interpretability and Explainability Requirements Through Provenance
@@ -1696,7 +1696,7 @@ publications:
   soft_skills:
   - Virtual Presentation
   - Stakeholder Presentation
-  cited_by_count: 208
+  cited_by_count: 213
   doi: https://doi.org/10.2139/ssrn.4895062
 - id: pub/cognitive-assistants-single-pilot
   title: The Role, Needs, and State of Cognitive Assistants in Single Pilot Operations
@@ -1980,7 +1980,7 @@ publications:
   - Education
   - Software Engineering
   - Scientific Writing
-  cited_by_count: 8
+  cited_by_count: 9
   doi: https://doi.org/10.1109/fie58773.2023.10343213
 - id: pub/gps-signal-strength
   title: Leveraging Signal Strength as a Mechanism to Secure GPS Messages
@@ -2566,7 +2566,7 @@ publications:
   author_role: ''
   source: openalex
   featured: false
-  cited_by_count: 8
+  cited_by_count: 7
 - id: pub/a-survey-on-the-intersection-of-research-in-the-use-of-langu
   title: A Survey on the Intersection of Research in the Use of Language Models and Knowledge Graphs
   authors:
