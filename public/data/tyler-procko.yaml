@@ -1640,7 +1640,7 @@ publications:
   - Requirements Engineering
   - Software Engineering
   - Scientific Writing
-  cited_by_count: 5
+  cited_by_count: 6
   doi: https://doi.org/10.1109/aixset62544.2024.00042
 - id: pub/leveraging-llms-scientific-writing
   title: Leveraging Large Language Models on the Traditional Scientific Writing Workflow
@@ -1696,7 +1696,7 @@ publications:
   soft_skills:
   - Virtual Presentation
   - Stakeholder Presentation
-  cited_by_count: 213
+  cited_by_count: 217
   doi: https://doi.org/10.2139/ssrn.4895062
 - id: pub/cognitive-assistants-single-pilot
   title: The Role, Needs, and State of Cognitive Assistants in Single Pilot Operations
