@@ -1,7 +1,7 @@
 """
-Extracts all URLs from tyler-procko.yaml and checks each one with an HTTP HEAD
-request. Exits with code 1 and prints a report if any links are broken, so the
-GitHub Actions workflow can decide whether to send an alert email.
+Extracts URLs from tyler-procko.yaml and checks them with HTTP HEAD requests,
+using public APIs for ORCID records and YouTube videos. Exits with code 1 and
+prints a report if any links fail, so GitHub Actions reports the failure.
 """
 
 import re
@@ -74,7 +74,27 @@ def check_url(url: str, verify_ssl: bool = True) -> tuple[int | None, str]:
     """Return (status_code, error_message). status_code None means request failed."""
     import ssl as _ssl
     headers = {"User-Agent": "Mozilla/5.0 (link-checker; procko.pro)"}
-    req = urllib.request.Request(url, headers=headers, method="HEAD")
+    method = "HEAD"
+    parsed = urllib.parse.urlparse(url)
+    domain = (parsed.hostname or "").removeprefix("www.")
+    record_id = parsed.path.strip("/")
+    if domain == "orcid.org" and re.fullmatch(r"\d{4}-\d{4}-\d{4}-\d{3}[\dX]", record_id):
+        url = f"https://pub.orcid.org/v3.0/{record_id}/person"
+        headers["Accept"] = "application/json"
+        method = "GET"
+    video_id = ""
+    if domain == "youtu.be":
+        video_id = record_id
+    elif domain == "youtube.com" and parsed.path == "/watch":
+        video_id = urllib.parse.parse_qs(parsed.query).get("v", [""])[0]
+    if re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+        query = urllib.parse.urlencode({
+            "url": f"https://www.youtube.com/watch?v={video_id}",
+            "format": "json",
+        })
+        url = f"https://www.youtube.com/oembed?{query}"
+        method = "GET"
+    req = urllib.request.Request(url, headers=headers, method=method)
     ctx = None if verify_ssl else _ssl.create_default_context()
     if ctx:
         ctx.check_hostname = False
@@ -88,6 +108,8 @@ def check_url(url: str, verify_ssl: bool = True) -> tuple[int | None, str]:
             try:
                 with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as resp:
                     return resp.status, ""
+            except urllib.error.HTTPError as e2:
+                return e2.code, str(e2)
             except Exception as e2:
                 return None, str(e2)
         return e.code, str(e)

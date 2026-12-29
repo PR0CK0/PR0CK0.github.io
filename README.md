@@ -102,6 +102,8 @@ npm run dev        # Vite dev server at localhost:5173
 
 ## Updating content
 
+The weekly link checker validates ORCID profile records through the public ORCID API and YouTube videos through oEmbed, avoiding browser bot challenges while still failing on missing records. Other eligible links use HTTP HEAD requests. Rate-limit retries preserve the final HTTP status in failure reports. Run `python3 .github/scripts/check_links.py` with Python 3.11 or newer for the live check, and `python3 -m pytest tests/test_check_links.py -q` for its offline regression tests.
+
 The social-sharing card lives at `public/og-image.png`. When replacing it, update the image dimensions and alternative text in `index.html`. `npm test` checks that Open Graph and Twitter reference the same PNG and that its dimensions match the metadata.
 
 Structured profile metadata is populated from YAML during `npm run prerender`. `primary_work_experience` selects the current work record whose `organization` and optional `org_url` identify the employer; it must have `is_current: true` and no end date. This explicit reference avoids guessing among consulting roles. The profile name, headline (the part of `title` before ` — `), summary, email, website, social links, and ORCID also come from YAML. The shared ProfilePage entity identifies the homepage, so its modification time uses the homepage's recovered source update date on every route. These fields are absent from the `index.html` template and filled into every generated page; local development without prerendering has only the static metadata template. Tests check employer changes and reject missing or ended primary work records.
